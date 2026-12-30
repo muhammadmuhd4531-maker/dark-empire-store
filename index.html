@@ -1,0 +1,596 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>亗 DARK EMPIRE — متجر شحن الألعاب المعتمد</title>
+  <style>
+    :root {
+      --bg: #0b0c12;
+      --card: #151724;
+      --border: #2a2f49;
+      --gold: #f5c451;
+      --gold-soft: rgba(245, 196, 81, 0.14);
+      --text: #f3f5ff;
+      --muted: #a4abc9;
+      --wa: #25d366;
+      --danger: #e55353;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: system-ui, -apple-system, sans-serif; }
+    body { background: var(--bg); color: var(--text); padding: 14px 14px 96px; line-height: 1.5; }
+    .wrap { max-width: 980px; margin: 0 auto; }
+
+    header {
+      text-align: center;
+      padding: 20px 14px;
+      background: linear-gradient(180deg, #1b1f34, #10121f);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      margin-bottom: 12px;
+    }
+    header h1 { color: var(--gold); font-size: 30px; letter-spacing: 0.5px; }
+    header .sub { color: var(--gold); font-size: 18px; font-weight: 700; margin-top: 4px; }
+    .trust-bar {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 8px;
+      margin: 12px 0;
+    }
+    .pill {
+      background: #0f111c; border: 1px solid #32395b; color: var(--text);
+      padding: 6px 12px; border-radius: 999px; font-size: 13px; font-weight: 700;
+    }
+    .pill.gold { border-color: var(--gold); color: var(--gold); background: var(--gold-soft); }
+
+    .wa-hero {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;
+      margin-top: 10px;
+    }
+    .wa-big {
+      display: inline-flex; align-items: center; gap: 8px;
+      text-decoration: none; background: var(--wa); color: #07130b;
+      font-weight: 900; font-size: 18px; padding: 10px 18px; border-radius: 12px;
+    }
+    .copy-btn {
+      background: #232942; color: var(--text); border: 1px solid #3d4670;
+      border-radius: 10px; padding: 8px 12px; font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+
+    .tabs-wrap {
+      position: sticky; top: 0; z-index: 20;
+      background: rgba(11, 12, 18, 0.94); backdrop-filter: blur(8px);
+      padding: 8px 4px; margin-bottom: 14px; border-bottom: 1px solid var(--border);
+    }
+    .tabs {
+      display: flex; gap: 8px; overflow-x: auto; scrollbar-width: none; padding-bottom: 2px;
+    }
+    .tabs::-webkit-scrollbar { display: none; }
+    .tab {
+      flex: 0 0 auto; display: inline-flex; align-items: center; gap: 6px;
+      background: var(--card); color: var(--muted); border: 1px solid var(--border);
+      border-radius: 12px; padding: 9px 14px; font-size: 14px; font-weight: 800; cursor: pointer;
+    }
+    .tab.active { background: var(--gold); color: #11131d; border-color: var(--gold); }
+
+    .section {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 16px; padding: 14px; margin-bottom: 16px;
+    }
+    .section-head {
+      display: flex; align-items: center; justify-content: center; gap: 10px;
+      padding-bottom: 10px; margin-bottom: 12px; border-bottom: 1px solid #262b45;
+    }
+    .game-logo {
+      width: 34px; height: 34px; border-radius: 10px;
+      display: grid; place-items: center; font-weight: 900; font-size: 14px;
+      background: var(--gold-soft); border: 1px solid var(--gold); color: var(--gold);
+    }
+    .section-head h2 { color: var(--gold); font-size: 19px; }
+    .pass-title {
+      text-align: center; color: var(--muted); font-size: 14px;
+      margin: 14px 0 10px; font-weight: 700;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
+      gap: 10px;
+    }
+    .card {
+      background: #0f111c; border: 1px solid #272c46; border-radius: 12px;
+      padding: 12px; display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+      text-align: center;
+    }
+    .pack { font-weight: 700; font-size: 14px; }
+    .price { color: var(--gold); font-weight: 900; font-size: 17px; }
+    .btns { display: flex; flex-direction: column; gap: 6px; }
+    .btn {
+      border: none; border-radius: 9px; padding: 8px; font-weight: 800; font-size: 13px; cursor: pointer;
+    }
+    .btn.add { background: var(--gold); color: #11131d; }
+    .btn.buy { background: var(--wa); color: #07130b; }
+
+    .float-cart {
+      position: fixed; left: 14px; right: 14px; bottom: 14px; z-index: 30;
+      max-width: 952px; margin: 0 auto;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      background: #181c2e; border: 1px solid var(--gold); border-radius: 14px;
+      padding: 12px 16px; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+    }
+    .float-cart strong { color: var(--gold); font-size: 15px; }
+    .float-cart button {
+      background: var(--wa); color: #07130b; border: none; border-radius: 10px;
+      padding: 9px 16px; font-weight: 900; font-size: 14px; cursor: pointer;
+    }
+
+    .drawer-backdrop {
+      position: fixed; inset: 0; background: rgba(0, 0, 0, 0.72);
+      display: none; justify-content: flex-end; z-index: 50;
+    }
+    .drawer-backdrop.open { display: flex; }
+    .drawer {
+      width: min(440px, 100%); height: 100%; background: #121523;
+      border-right: 1px solid var(--border); padding: 16px;
+      display: flex; flex-direction: column; gap: 12px; overflow-y: auto;
+    }
+    .drawer-top { display: flex; justify-content: space-between; align-items: center; }
+    .drawer-top h3 { color: var(--gold); font-size: 19px; }
+    .close-btn {
+      background: #232942; color: var(--text); border: 1px solid #3c456e;
+      border-radius: 8px; padding: 6px 10px; cursor: pointer; font-weight: 700;
+    }
+    .cart-item {
+      background: #0c0e18; border: 1px solid #262c47; border-radius: 12px;
+      padding: 10px; display: flex; justify-content: space-between; align-items: center; gap: 8px;
+    }
+    .qty { display: flex; align-items: center; gap: 6px; }
+    .qty button {
+      width: 28px; height: 28px; border-radius: 7px; border: 1px solid #3b446d;
+      background: #1b2035; color: #fff; font-weight: 900; cursor: pointer;
+    }
+    .field { display: flex; flex-direction: column; gap: 6px; }
+    .field label { font-size: 13px; color: var(--muted); font-weight: 700; }
+    .field input, .field select {
+      background: #0c0e18; color: var(--text); border: 1px solid #32395b;
+      border-radius: 10px; padding: 10px; font-size: 14px;
+    }
+    .total-row {
+      display: flex; justify-content: space-between; font-size: 17px; font-weight: 900;
+      padding: 10px 0; border-top: 1px solid var(--border);
+    }
+    .total-row span:last-child { color: var(--gold); }
+    .send-wa {
+      width: 100%; background: var(--wa); color: #07130b; border: none;
+      border-radius: 12px; padding: 13px; font-size: 16px; font-weight: 900; cursor: pointer;
+    }
+    .clear-btn {
+      width: 100%; background: transparent; color: var(--danger);
+      border: 1px solid rgba(229, 83, 83, 0.45); border-radius: 10px;
+      padding: 9px; font-size: 13px; font-weight: 700; cursor: pointer;
+    }
+    footer {
+      text-align: center; background: #131624; border: 1px solid var(--border);
+      border-radius: 16px; padding: 16px;
+    }
+    .note { color: var(--muted); font-size: 13px; margin-top: 8px; }
+    .toast {
+      position: fixed; top: 14px; left: 50%; transform: translateX(-50%);
+      background: var(--gold); color: #11131d; font-weight: 900;
+      padding: 8px 16px; border-radius: 999px; z-index: 70; display: none;
+    }
+    .toast.show { display: block; }
+  </style>
+</head>
+<body>
+  <div class="toast" id="toast">تم النسخ</div>
+
+  <div class="wrap">
+    <header>
+      <h1>亗 DARK EMPIRE</h1>
+      <div class="sub">متجر شحن الألعاب المعتمد</div>
+      <div class="trust-bar">
+        <span class="pill gold">شحن فوري بالـ ID • أمان 100%</span>
+        <span class="pill">فودافون كاش</span>
+        <span class="pill">إنستا باي</span>
+      </div>
+      <div class="wa-hero">
+        <a class="wa-big" href="https://wa.me/201276089002" target="_blank" rel="noopener">واتساب 1: 01276089002</a>
+        <button class="copy-btn" type="button" onclick="copyNum('01276089002')">نسخ</button>
+        <a class="wa-big" href="https://wa.me/201095388675" target="_blank" rel="noopener">واتساب 2: 01095388675</a>
+        <button class="copy-btn" type="button" onclick="copyNum('01095388675')">نسخ</button>
+      </div>
+    </header>
+
+    <div class="tabs-wrap">
+      <div class="tabs" id="tabs">
+        <button class="tab active" data-cat="all">كل الأقسام</button>
+        <button class="tab" data-cat="PUBG">PUBG</button>
+        <button class="tab" data-cat="Free Fire">Free Fire</button>
+        <button class="tab" data-cat="Roblox">Roblox</button>
+        <button class="tab" data-cat="FC Mobile">FC Mobile</button>
+        <button class="tab" data-cat="Mobile Legends">Mobile Legends</button>
+      </div>
+    </div>
+
+    <main id="catalogRoot"></main>
+
+    <footer>
+      <div>تواصل مباشر وأمان كامل في الشحن بالـ ID</div>
+      <div class="wa-hero">
+        <a class="wa-big" href="https://wa.me/201276089002" target="_blank" rel="noopener">01276089002</a>
+        <a class="wa-big" href="https://wa.me/201095388675" target="_blank" rel="noopener">01095388675</a>
+      </div>
+      <div class="note">طرق الدفع المعتمدة: فودافون كاش | إنستا باي</div>
+    </footer>
+  </div>
+
+  <div class="float-cart">
+    <div>
+      <strong id="floatCount">السلة: 0 باقة</strong>
+      <div class="note" id="floatTotal" style="margin:0;">الإجمالي: 0 ج.م</div>
+    </div>
+    <button type="button" onclick="openCart()">إتمام الطلب</button>
+  </div>
+
+  <div class="drawer-backdrop" id="drawerBackdrop" onclick="handleBackdrop(event)">
+    <aside class="drawer" aria-label="سلة الطلبات">
+      <div class="drawer-top">
+        <h3>سلة 亗 DARK EMPIRE</h3>
+        <button class="close-btn" type="button" onclick="closeCart()">إغلاق</button>
+      </div>
+
+      <div id="cartItems" style="display:flex;flex-direction:column;gap:8px;"></div>
+
+      <div class="field">
+        <label for="playerId">الـ ID أو اسم الحساب (مطلوب للشحن)</label>
+        <input id="playerId" type="text" placeholder="مثال: 5123456789" />
+      </div>
+
+      <div class="field">
+        <label for="payMethod">طريقة الدفع</label>
+        <select id="payMethod">
+          <option value="فودافون كاش">فودافون كاش</option>
+          <option value="إنستا باي">إنستا باي</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="waTarget">اختر رقم الواتساب لإرسال الطلب</label>
+        <select id="waTarget">
+          <option value="201276089002">رقم 1 — 01276089002</option>
+          <option value="201095388675">رقم 2 — 01095388675</option>
+        </select>
+      </div>
+
+      <div class="total-row">
+        <span>الإجمالي النهائي</span>
+        <span id="drawerTotal">0 ج.م</span>
+      </div>
+
+      <button class="send-wa" type="button" onclick="sendOrder()">إرسال الطلب على واتساب</button>
+      <button class="clear-btn" type="button" onclick="clearCart()">تفريغ السلة</button>
+    </aside>
+  </div>
+
+  <script>
+    const STORAGE_KEY = "dark_empire_cart_v1";
+
+    const SECTIONS = [
+      {
+        cat: "PUBG",
+        logo: "UC",
+        title: "ببجي موبايل - PUBG MOBILE",
+        groups: [
+          {
+            subtitle: "الباقات",
+            items: [
+              ["UC 60", 60],
+              ["UC 300 + 25", 295],
+              ["UC 600 + 60", 580],
+              ["UC 1500 + 300", 1430],
+              ["UC 3000 + 850", 2830],
+              ["UC 6000 + 850", 5620],
+              ["UC 6000 + 2100", 5620],
+              ["UC 12000 + 4200", 11180],
+              ["UC 18000 + 6300", 16720],
+              ["UC 24000 + 8400", 22220],
+              ["UC 30000 + 10500", 27720]
+            ]
+          },
+          {
+            subtitle: "تصريح النخبة (ELITE PASS)",
+            items: [
+              ["LV.1-50 (360 UC)", 405],
+              ["LV.1-100 (720 UC)", 740],
+              ["PLUS LV.1-100 (1920 UC)", 1780]
+            ]
+          }
+        ]
+      },
+      {
+        cat: "Free Fire",
+        logo: "FF",
+        title: "فري فاير - FREE FIRE",
+        groups: [
+          {
+            subtitle: "الجواهر والعضويات",
+            items: [
+              ["Diamonds 110", 65],
+              ["Diamonds 231", 130],
+              ["Diamonds 341", 190],
+              ["Diamonds 581", 190],
+              ["Diamonds 583", 310],
+              ["Diamonds 1188", 610],
+              ["Diamonds 2420", 1200],
+              ["Diamonds 6160", 2980],
+              ["Weekly Diamond Pass", 125],
+              ["Monthly Pass", 285]
+            ]
+          }
+        ]
+      },
+      {
+        cat: "Roblox",
+        logo: "R$",
+        title: "روبلوكس - ROBLOX (ROBUX)",
+        groups: [
+          {
+            subtitle: "باقات روبوكس",
+            items: [
+              ["Robux 50", 50],
+              ["Robux 100", 80],
+              ["Robux 200", 155],
+              ["Robux 400", 300],
+              ["Robux 800", 575],
+              ["Robux 1000", 705],
+              ["Robux 2000", 1390],
+              ["Robux 3000", 2070],
+              ["Robux 5000", 3420],
+              ["Robux 10,000", 6800]
+            ]
+          }
+        ]
+      },
+      {
+        cat: "FC Mobile",
+        logo: "FC",
+        title: "إف سي موبايل - FC MOBILE",
+        groups: [
+          {
+            subtitle: "FC Points",
+            items: [
+              ["FC Points 40", 30],
+              ["FC Points 100", 70],
+              ["FC Points 520", 295],
+              ["FC Points 1,070", 575],
+              ["FC Points 2,200", 1130],
+              ["FC Points 5,750", 2760],
+              ["FC Points 12,000", 5450]
+            ]
+          },
+          {
+            subtitle: "العملات الفضية (SILVER)",
+            items: [
+              ["Silver 39", 30],
+              ["Silver 99", 70],
+              ["Silver 499", 295],
+              ["Silver 999", 575],
+              ["Silver 1,999", 1130],
+              ["Silver 4,999", 2760],
+              ["Silver 9,999", 5450]
+            ]
+          }
+        ]
+      },
+      {
+        cat: "Mobile Legends",
+        logo: "ML",
+        title: "موبايل ليجندز - MOBILE LEGENDS",
+        groups: [
+          {
+            subtitle: "الجواهر (DIAMONDS)",
+            items: [
+              ["Diamonds 14", 20],
+              ["Diamonds 8 + 78", 85],
+              ["Diamonds 16 + 156", 165],
+              ["Diamonds 23 + 234", 240],
+              ["Dia (310+34) 344", 335],
+              ["Diamonds 81 + 625", 630],
+              ["335 + 1860 Diamonds", 1860],
+              ["589 + 3099 Diamonds", 3080],
+              ["883 + 4649 Diamonds", 4620],
+              ["1548 + 7740 Diamonds", 7630]
+            ]
+          },
+          {
+            subtitle: "الباقات والعروض (PASSES & COMBOS)",
+            items: [
+              ["Weekly Elite Pack", 65],
+              ["Weekly Diamond Pass", 125],
+              ["Monthly Elite Pack", 285],
+              ["Dia 172 + باص أسبوعي", 310],
+              ["Dia 257 + باص أسبوعي", 400],
+              ["Twilight Pass", 615]
+            ]
+          }
+        ]
+      }
+    ];
+
+    let cart = JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]");
+    let activeCat = "all";
+
+    const fmt = (n) => Number(n).toLocaleString("en-US") + " ج.م";
+
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.classList.add("show");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => t.classList.remove("show"), 1600);
+    }
+
+    function copyNum(num) {
+      navigator.clipboard?.writeText(num);
+      showToast("تم نسخ الرقم " + num);
+    }
+
+    function renderCatalog() {
+      const root = document.getElementById("catalogRoot");
+      root.innerHTML = "";
+      const list = activeCat === "all" ? SECTIONS : SECTIONS.filter(s => s.cat === activeCat);
+
+      list.forEach(sec => {
+        const secEl = document.createElement("section");
+        secEl.className = "section";
+        secEl.innerHTML = `
+          <div class="section-head">
+            <span class="game-logo">${sec.logo}</span>
+            <h2>${sec.title}</h2>
+          </div>
+        `;
+
+        sec.groups.forEach(grp => {
+          const title = document.createElement("div");
+          title.className = "pass-title";
+          title.textContent = grp.subtitle;
+          secEl.appendChild(title);
+
+          const grid = document.createElement("div");
+          grid.className = "grid";
+
+          grp.items.forEach(([pack, price]) => {
+            const id = `${sec.cat}__${pack}`;
+            const card = document.createElement("div");
+            card.className = "card";
+            card.innerHTML = `
+              <div>
+                <div class="pack">${pack}</div>
+                <div class="price">${fmt(price)}</div>
+              </div>
+              <div class="btns">
+                <button class="btn add" type="button">أضف للسلة</button>
+                <button class="btn buy" type="button">اطلب الآن</button>
+              </div>
+            `;
+            card.querySelector(".add").onclick = () => {
+              addToCart(id, sec.cat, pack, price);
+              showToast("تمت إضافة " + pack);
+            };
+            card.querySelector(".buy").onclick = () => {
+              addToCart(id, sec.cat, pack, price);
+              openCart();
+            };
+            grid.appendChild(card);
+          });
+
+          secEl.appendChild(grid);
+        });
+
+        root.appendChild(secEl);
+      });
+    }
+
+    function saveCart() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(cart));
+      renderCartUI();
+    }
+
+    function addToCart(id, game, pack, price) {
+      const found = cart.find(i => i.id === id);
+      if (found) found.qty += 1;
+      else cart.push({ id, game, pack, price, qty: 1 });
+      saveCart();
+    }
+
+    function changeQty(id, delta) {
+      const item = cart.find(i => i.id === id);
+      if (!item) return;
+      item.qty += delta;
+      if (item.qty <= 0) cart = cart.filter(i => i.id !== id);
+      saveCart();
+    }
+
+    function clearCart() {
+      cart = [];
+      saveCart();
+    }
+
+    function renderCartUI() {
+      const count = cart.reduce((s, i) => s + i.qty, 0);
+      const total = cart.reduce((s, i) => s + i.qty * i.price, 0);
+
+      document.getElementById("floatCount").textContent = `السلة: ${count} باقة`;
+      document.getElementById("floatTotal").textContent = `الإجمالي: ${fmt(total)}`;
+      document.getElementById("drawerTotal").textContent = fmt(total);
+
+      const box = document.getElementById("cartItems");
+      if (!cart.length) {
+        box.innerHTML = `<div class="note" style="text-align:center;padding:18px;">السلة فارغة — اختر باقة من الأقسام.</div>`;
+        return;
+      }
+
+      box.innerHTML = "";
+      cart.forEach(item => {
+        const row = document.createElement("div");
+        row.className = "cart-item";
+        row.innerHTML = `
+          <div>
+            <div style="font-weight:800;font-size:14px;">${item.game} — ${item.pack}</div>
+            <div class="note" style="margin:0;">${fmt(item.price * item.qty)}</div>
+          </div>
+          <div class="qty">
+            <button type="button" onclick="changeQty('${item.id}', -1)">-</button>
+            <span style="min-width:18px;text-align:center;font-weight:800;">${item.qty}</span>
+            <button type="button" onclick="changeQty('${item.id}', 1)">+</button>
+          </div>
+        `;
+        box.appendChild(row);
+      });
+    }
+
+    function openCart() {
+      document.getElementById("drawerBackdrop").classList.add("open");
+    }
+    function closeCart() {
+      document.getElementById("drawerBackdrop").classList.remove("open");
+    }
+    function handleBackdrop(e) {
+      if (e.target.id === "drawerBackdrop") closeCart();
+    }
+
+    function sendOrder() {
+      if (!cart.length) {
+        showToast("أضف باقة واحدة على الأقل");
+        return;
+      }
+      const playerId = document.getElementById("playerId").value.trim();
+      const payMethod = document.getElementById("payMethod").value;
+      const waTarget = document.getElementById("waTarget").value;
+      const total = cart.reduce((s, i) => s + i.qty * i.price, 0);
+
+      const lines = cart.map(i => `• ${i.game} | ${i.pack} × ${i.qty} = ${fmt(i.price * i.qty)}`).join("\n");
+      const msg =
+`مرحباً DARK EMPIRE 亗
+طلب شحن جديد:
+${lines}
+
+الإجمالي: ${fmt(total)}
+طريقة الدفع: ${payMethod}
+الـ ID / الحساب: ${playerId || "سيتم إرساله"}`;
+
+      const url = `https://wa.me/${waTarget}?text=${encodeURIComponent(msg)}`;
+      window.open(url, "_blank", "noopener");
+    }
+
+    document.querySelectorAll(".tab").forEach(btn => {
+      btn.addEventListener("click", () => {
+        document.querySelectorAll(".tab").forEach(b => b.classList.remove("active"));
+        btn.classList.add("active");
+        activeCat = btn.dataset.cat;
+        renderCatalog();
+      });
+    });
+
+    renderCatalog();
+    renderCartUI();
+  </script>
+</body>
+</html>
